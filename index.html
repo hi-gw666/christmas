@@ -475,16 +475,16 @@ const CONFIG = {
   finaleLine: '愿望都收到啦 ✦ 愿你所愿皆所得',   // 许满 4 个愿后的彩蛋
   priorityBlessings: ['越来越美', '永远 18', '天天开心', '万事顺意', '勇敢有趣', '自由自在', '冬日可爱，四时皆好'],   // 高优先级祝福（连同动态带名字祝福共 8 条）：最先随机出现
   blessings: ['越来越美', '永远 18', '天天开心', '万事顺意', '勇敢有趣', '自由自在', '冬日可爱，四时皆好',
-              '自由热烈', '眼里有光，心中有爱', '光芒万丈', '闪闪发光', '元气满满', '可可爱爱', '星河长明',
-              '祝你可爱', '祝你开心', '真诚热烈', '常欢喜，皆如意', '祝你前途无量，岁岁年年', '祝你快乐且自由',
+              '自由热烈', '光芒万丈', '闪闪发光', '元气满满', '可可爱爱', '星河长明',
+              '祝你可爱', '祝你开心', '真诚热烈', '祝你快乐且自由',
               '笑口常开，鸿运当头', '光彩照人', '发光发热', '鸿运当头',
               '狂吃不胖', '圣诞快乐', '平安喜乐', '岁岁平安', '心想事成', '好运常在', '前程似锦', '未来可期', '温暖常伴',
               'Merry Christmas', 'Happy New Year', '笑口常开', '吃嘛嘛香', '身体健康', '钱包鼓鼓', '事事顺心', '好事发生', '想要的都有',
-              '发大财', '美梦成真', '平安健康', '好运常伴', '梦想成真',
+              '发大财', '美梦成真', '平安健康', '梦想成真',
               '繁星满夜，晚风温柔', '清风拂过，万事皆轻', '关关难过关关过，前路漫漫亦灿灿',
               '暴富暴美', '升职加薪', '睡到自然醒', '好运连连', '福气满满', '喜事连连', '说走就走',
-              '想去的地方都能去', '平平安安'],   // 最后一页点击时浮现
-  hiddenBlessings: ['今年一定会很好', '好运已经在路上', '所有美好如期而至', '新的一年，事事都顺', '眼里有光，心中有爱', '星河长明，自由热烈'],   // “永远 18 岁”之后，偶尔冒出的金色隐藏祝福
+              '想去的地方都能去', '平平安安'],   // 最后一页点击时浮现（与顶部彩蛋大字彻底错开不撞词）
+  hiddenBlessings: ['今年一定会很好', '好运已经在路上', '所有美好如期而至', '新的一年，事事都顺'],   // “永远 18 岁”之后，偶尔冒出的金色隐藏祝福（与顶部大字互斥）
   auroraLine: '好运常伴 ✦',                        // 第 8 个愿：极光
   foreverLine: '永远 18 岁 ✦',                     // 第 12 个愿
   lanternLine: '万千星灯，奔你而来 ✦',              // 第 15 个愿：漫天孔明灯
@@ -3435,7 +3435,8 @@ function galWishRain(quietTitle) {         // 第 22 个愿彩蛋：银河多色
   for (let i = 0; i < 4; i++) galMeteor(side, true, 0.35 + i * 0.46, true);
 }
 function galEncore(idx) {                  // 26 个愿起每满 6 个愿循环触发不同惊喜彩蛋，持续保持新鲜感
-  const lines = ['常欢喜，皆如意 ✦', '星河长明，自由热烈 ✦', '祝你前途无量，岁岁年年 ✦'];
+  const lines = ['星光入梦，所愿皆成 ✦', '随心而行，尽兴而归 ✦', '星河长明，自由如风 ✦', '一切尽意，百事从欢 ✦', '岁岁常欢愉，万事皆胜意 ✦',
+                 '常欢喜，皆如意 ✦', '星河长明，自由热烈 ✦', '祝你前途无量，岁岁年年 ✦'];
   special(lines[idx % lines.length], 6000);
   if (idx % 3 === 0) galLanternSky(true);
   else if (idx % 3 === 1) galHeartSky(true);
@@ -3501,7 +3502,7 @@ function wishTap(x, y) {
   // 避让区域：不挡顶部标题/特别提示，也不挡底部提示、再看一遍与正在显示的寄语
   let topY = Hh * 0.055 + Math.min(68, Math.max(36, W * 0.11)) + 86;
   if ($('title').classList.contains('on')) topY = Math.max(topY, $('title').getBoundingClientRect().bottom + 18);
-  if ($('spec').classList.contains('on')) topY = Math.max(topY, $('spec').getBoundingClientRect().bottom + 14);
+  if ($('spec').classList.contains('on')) topY = Math.max(topY, $('spec').getBoundingClientRect().bottom + 24);
   const botY = Hh - Math.max(114, Hh * 0.135);
   const capRect = !$('cap').classList.contains('out') ? $('cap').getBoundingClientRect() : null;
   const text = hidden ? CONFIG.hiddenBlessings[(R() * CONFIG.hiddenBlessings.length) | 0] : BLESS[bi++ % BLESS.length];
