@@ -2854,7 +2854,7 @@ function showCaption(i, after, wait) {
       if (!alive()) return;
       if (k >= q.length) {
         if (i === LAST) {
-          const holdMs = Math.max(5800, Math.min(8200, 3800 + chars * 130));         // 末页寄语从容停留约 6 秒（完整欣赏“闪闪发光”波浪星光）再缓缓淡出
+          const holdMs = Math.max(2900, Math.min(4600, 2150 + chars * 50));          // 末页寄语默认停留约 3.0 秒后缓缓淡出
           capDoneAt = nowS();
           if (after) capCueTimer = setTimeout(() => { if (alive()) after(); }, 1100); // 底部“点击屏幕进行许愿 ✦”仍保持提前出现，不拖慢交互
           capTimer = setTimeout(() => { if (alive()) cap.classList.add('out'); }, holdMs);
@@ -3078,14 +3078,14 @@ function goPage(i) {
   if (name === 'night') {                                   // 第 3 幕（极光雪原）：略近切入，带着柔和旋转更快一点拉远，最终停在原本位置
     const ny = Math.round(cam.yaw / TAU) * TAU;
     camTurn = {cur: 'night', mode: 'night', t0: nowS(), d1: 0.55, dur: 3.4, y0: cam.yaw, yPeak: ny - 0.58, yEnd: ny}; cam.vel = 0;
-  } else if (name === 'world') {                            // 第 5 幕（水晶球）：切入聚成球的同时转一整圈并默认稍大展示
-    camTurn = {cur: 'world', mode: 'world', t0: nowS(), dur: 3.4, y0: cam.yaw, delta: TAU + (Math.round(cam.yaw / TAU) * TAU - cam.yaw)}; cam.vel = 0;
+  } else if (name === 'world') {                            // 第 5 幕（水晶球）：轻快转场聚成球的同时转一整圈展示
+    camTurn = {cur: 'world', mode: 'world', t0: nowS(), dur: 2.3, y0: cam.yaw, delta: TAU + (Math.round(cam.yaw / TAU) * TAU - cam.yaw)}; cam.vel = 0;
   }
   if (name === 'count') startCount();
   else if (name === 'spark') { goTo('sky', 0.55, 'spark'); startSpark(); }       // 写心愿：散开成左上新月 + 底部雪坡
   else if (name === 'fire') { if (prev === 'spark') { cur = 'fire'; sceneStart = nowS(); } else goTo('sky', 0.55, 'fire'); startFire(); }   // 烟花：无缝接在新月雪坡上空绽放（一镜到底不重复）
   else if (name === 'globe') goTo('globe', 0.42, 'globe', {twist: 3.2, bulge: 0.2});   // 像一阵雪旋，聚成水晶球
-  else { goTo(PAGE_SHAPE[name], ({tree: 0.3, snowman: 0.42, night: 0.42, world: 0.34})[name] || 0.6, name); if (name === 'world') startWorld(); }
+  else { goTo(PAGE_SHAPE[name], ({tree: 0.3, snowman: 0.5, night: 0.42, world: 0.55})[name] || 0.6, name); if (name === 'world') startWorld(); }
   if (i > 0 && name !== 'spark' && !(prev === 'spark' && name === 'fire')) chime();
   if (i > 0) T(1200, () => { if (ORDER[page] === name) sceneFx(name); });
   showCaption(i, pageReady(i), i === 0 ? 3400 : i === LAST ? 1500 : 1300);
@@ -3282,7 +3282,7 @@ function stepGal(dt, base) {
   galPulse *= Math.exp(-dt * 0.9);
   galRush *= Math.exp(-dt / 2.5); galRushK += (Math.min(1, galRush / 5) - galRushK) * Math.min(1, dt * 1.5);   // 停手后几秒内慢慢恢复
   const aT = nowS() < aurUntil ? 1 : cur === 'night' ? 0.76 : 0;   // 只在极光雪原小木屋和星河第 8 愿彩蛋时亮起极光，其余幕彻底关闭
-  aurA += (aT - aurA) * Math.min(1, dt * (aT > aurA ? 0.55 : 0.35));
+  aurA += (aT - aurA) * Math.min(1, dt * (aT > aurA ? 0.55 : 0.6));
   if (cur !== 'galaxy') { galM.length = 0; galCons = null; return 0; }
   const now = nowS();
   galHeat *= Math.exp(-dt / 3);
@@ -3607,9 +3607,9 @@ function ignite() {
       for (let k = 0; k < 40; k++) { const h = 1 - (w + R()) / 7, rr = tierR(h) * 1.06 + 0.12, a = R() * TAU;
         spark(Math.cos(a) * rr, Y0 + h * HT, Math.sin(a) * rr, Math.cos(a) * 0.35, -0.25 - R() * 0.3, Math.sin(a) * 0.35, 1, .9, .62, 1.4 + R() * 0.6, 0.14 + R() * 0.06, 0.2, 0.6, 1); }
     }, w * 120);
-    [1500, 2200, 2900, 3600].forEach(d => setTimeout(() => { if (ORDER[page] === 'tree') starFlare(0.36 + R() * 0.12, 800); }, d));   // 之后星星一闪一闪
-    setTimeout(() => sceneFx('tree'), 900);
-    autoAt = nowS() + 5.0;
+    [1300, 2000, 2700].forEach(d => setTimeout(() => { if (ORDER[page] === 'tree') starFlare(0.36 + R() * 0.12, 750); }, d));   // 之后星星轻闪几下
+    setTimeout(() => sceneFx('tree'), 550);
+    autoAt = nowS() + 3.8;
   }, 650);
 }
 /* ---- 新年：不倒数，直接用星光拼出 2027 ---- */
@@ -3756,9 +3756,9 @@ function liftStrokes() {               // 停笔后：写下的笔画升上夜�
     if (!spWrote) T(280, () => { if (cur === 'spark' && !spOn && !spWrote && !spTurnAt) { hintCycle(CONFIG.sparkTurn); spTurnAt = nowS(); } });
     T(1300, () => { if (cur === 'spark') demoGone = true; });
   }
-  if (spWrote) {                         // TA 的字升成星座（约 2.1 秒）后静静闪烁约 2.7 秒，随即在同一夜空绽放礼花继续伴随心愿闪烁
+  if (spWrote) {                         // TA 的字升成星座（约 1.9 秒）后闪耀片刻，随即快速绽放几朵礼花庆祝并利落转场
     spReadyAt = nowS();
-    if (!spForce) spNextAt = now + 4.8;
+    if (!spForce) spNextAt = now + 3.6;
   }
 }
 function sparkTap(cx, cy) {              // 仙女棒页：没写完时轻点迸一小撮火花；写完升空后轻点直接进下一幕（随时也可点底部 › 跳过）
@@ -3879,12 +3879,10 @@ function startWorld() {                   // 星空水晶球：先看圣诞老�
 }
 function startFire() {
   demoGone = true;                                         // 烟花期间只保留用户自己的心愿星光，不留示范五角星
-  autoAt = nowS() + 4.6; fireCap = nowS() + 7.5;           // 精简为 4.6 秒、5 朵精致礼花，环绕庆祝夜空中的星光心愿
-  T(180, () => rocketTo(screenWorld(W * 0.22, Hh * 0.30), 'sphere', null, 7.5));
-  T(560, () => rocketTo(screenWorld(W * 0.78, Hh * 0.28), 'ring', null, 7.5));
-  T(1180, () => rocketTo(screenWorld(W * 0.50, Hh * 0.38), 'willow', null, 8));
-  T(1850, () => rocketTo(screenWorld(W * 0.30, Hh * 0.24), 'ring', null, 7.5));
-  T(2420, () => rocketTo(screenWorld(W * 0.70, Hh * 0.25), 'sphere', null, 7.5));
+  autoAt = nowS() + 2.9; fireCap = nowS() + 5.2;           // 轻快放 3 朵精致礼花为心愿庆祝，2.9 秒后立刻利落转场
+  T(100, () => rocketTo(screenWorld(W * 0.24, Hh * 0.30), 'sphere', null, 9));
+  T(420, () => rocketTo(screenWorld(W * 0.76, Hh * 0.28), 'ring', null, 9));
+  T(820, () => rocketTo(screenWorld(W * 0.50, Hh * 0.36), 'willow', null, 9.5));
 }
 
 /* ---- 六角冰花：片尾彩蛋里那片雪花落地时绽开 ---- */
